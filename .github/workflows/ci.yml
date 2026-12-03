@@ -57,7 +57,7 @@ jobs:
         env:
           DATABASE_URL: postgresql://swingsight:ci-only-not-a-secret@127.0.0.1:55432/swingsight_test
       - name: Set Up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.13'
           cache: pip
