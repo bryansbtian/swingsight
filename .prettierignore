@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+package-lock.json
+storage
+models
+datasets
+.venv
+__pycache__
+.pytest_cache
+*.py
+*.svg

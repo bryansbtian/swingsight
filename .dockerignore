@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+node_modules
+dist
+coverage
+.venv
+storage
+datasets
+models
+output
+__pycache__
+.pytest_cache

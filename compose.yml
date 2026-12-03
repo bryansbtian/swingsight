@@ -1,0 +1,56 @@
+name: swingsight
+services:
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: swingsight
+      POSTGRES_PASSWORD: local-development-only
+      POSTGRES_DB: swingsight
+    ports: ['127.0.0.1:55432:5432']
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U swingsight']
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+  migrate:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://swingsight:local-development-only@db:5432/swingsight
+    command: ['node', 'dist/server/migrate.js']
+    depends_on:
+      db: { condition: service_healthy }
+  api:
+    build: .
+    env_file: .env
+    environment:
+      NODE_ENV: development
+      SERVE_CLIENT: 'true'
+      APP_ORIGIN: http://localhost:3001
+      DEV_APP_ORIGIN: http://localhost:5173
+      DATABASE_URL: postgresql://swingsight:local-development-only@db:5432/swingsight
+      STORAGE_DIR: /storage
+    ports: ['127.0.0.1:3001:3001']
+    volumes: [videos:/storage]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+  worker:
+    build: { context: ., dockerfile: vision/Dockerfile }
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://swingsight:local-development-only@db:5432/swingsight
+      STORAGE_DIR: /storage
+      POSE_MODEL_PATH: /app/models/pose_landmarker_lite.task
+      CARRY_MODEL_DIR: ''
+    volumes: [videos:/storage]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    init: true
+    mem_limit: 2g
+    cpus: 2
+    restart: unless-stopped
+volumes:
+  database:
+  videos:
