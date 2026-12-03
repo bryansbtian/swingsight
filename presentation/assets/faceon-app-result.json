@@ -1,0 +1,52 @@
+{
+  "club": "Hybrid",
+  "coverage": 0.6289308176100629,
+  "phases": [
+    {
+      "name": "Address",
+      "time": 2.268178785857238
+    },
+    {
+      "name": "Backswing",
+      "time": 3.5023348899266176
+    },
+    {
+      "name": "Transition",
+      "time": 4.736490993995997
+    },
+    {
+      "name": "Downswing",
+      "time": 4.969979986657772
+    },
+    {
+      "name": "Impact",
+      "time": 5.837224816544363
+    },
+    {
+      "name": "Follow-Through",
+      "time": 7.271514342895263
+    }
+  ],
+  "measurements": {
+    "tempo": 2.2424242424242427,
+    "backswingSeconds": 2.468312208138759,
+    "downswingSeconds": 1.1007338225483654,
+    "shoulderRotationProxy": 0.385127105108933,
+    "hipRotationProxy": 0.12571060905052828,
+    "wristSpeedBodyLengthsPerSecond": 2.952473757649051,
+    "leadElbowAngle": 172.0210894802333
+  },
+  "prediction": {
+    "status": "model_unavailable",
+    "carryYards": null,
+    "modelVersion": null,
+    "interval": null,
+    "reason": "No evaluated carry model is deployed. Your swing measurements are still available."
+  },
+  "warnings": [
+    "All pose measurements are 2D image-plane proxies. Phase timestamps are heuristic estimates.",
+    "The elbow measurement uses the left arm; it is not handedness-aware.",
+    "A capture rate of at least 120 FPS is recommended for impact and ball tracking.",
+    "The full body was not visible consistently. Retake with a fixed camera and clear lighting."
+  ]
+}

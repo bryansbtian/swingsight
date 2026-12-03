@@ -41,6 +41,19 @@ and aggregate statistics; there is no synchronized side-by-side video comparison
 premium plans, email verification, account recovery, MFA, social login, or automated coaching
 is implemented. Application data stays separate from training exports.
 
+## Public-Dataset Research
+
+Offline course-project experiments on GolfDB and CaddieSet live in `vision/research/` and are
+described in [Research Experiments](research-experiments.md). They do not change the product:
+
+- CaddieSet carry models evaluated with golfers held out do not meaningfully beat a per-club
+  mean baseline, CaddieSet carry units are undocumented, and its features cannot be shown to
+  match MediaPipe extraction. Product carry therefore remains disabled.
+- A research pose-sequence event detector reaches PCE 0.776 on GolfDB split 1 (published
+  SwingNet: 0.715). It is trained on non-commercial GolfDB data and is not used by the worker.
+- On GolfDB the product's wrist heuristic finds a swing in only 38% of clips (PCE 0.06), so its
+  phase and tempo estimates should be treated as weak.
+
 ## Validation Scope
 
 The test suite includes real database authorization/upload/media operations, queue lease

@@ -107,6 +107,14 @@ and features within observed training ranges. It abstains when those checks fail
 launch-monitor label is required at inference. Simple min/max support checks do not detect
 all distribution shift; this remains a model validation responsibility.
 
+## Public-Dataset Study
+
+[Research Experiments](research-experiments.md) trains and evaluates carry models on CaddieSet's
+published launch-monitor labels with leave-one-golfer-out validation. Those models use
+CaddieSet's precomputed HRNet features, not `image-plane-v1`, and their feature compatibility
+with MediaPipe inference is not demonstrated. They are never written in this pipeline's artifact
+format, never approved, and never loaded by `vision/predict.py`.
+
 ## Missing Dependency
 
 No real paired golf dataset was provided. Consequently no product carry model, accuracy

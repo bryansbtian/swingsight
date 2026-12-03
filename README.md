@@ -199,6 +199,16 @@ pipeline reports MAE/RMSE for mean-distance, pose-only, and pose-plus-ball model
 supports them. It reserves disjoint calibration and test sessions and writes immutable model
 artifacts. Approval is explicit and is not proof of product accuracy.
 
+## Research Experiments
+
+For the EECS 442 course project, `vision/research/` runs offline experiments on the public
+GolfDB and CaddieSet datasets: golfer-held-out carry models, ablations, a MediaPipe feature
+compatibility study, and pose-based swing event detection compared with SwingNet. Datasets,
+outputs, and research models stay in gitignored `datasets/`, `output/`, and `models/`. Product
+carry stays disabled because compatibility was not demonstrated. See
+[Research Experiments](docs/research-experiments.md) for results and reproduction commands, and
+[AI Disclosure](docs/ai-disclosure/ai-assisted-changes.md) for AI-assisted changes.
+
 ## Operations
 
 Run `npm run retention` at least daily, or `node dist/server/retention.js` in a production

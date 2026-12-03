@@ -21,6 +21,24 @@ hash-locked, so resolve and archive a platform-specific locked wheel set for pro
 | PostgreSQL                                             | PostgreSQL License                                                                                                                          | [PostgreSQL License](https://www.postgresql.org/about/licence/)                                                                                                                    |
 | FFmpeg / libx264                                       | FFmpeg is generally LGPL, but the selected libx264-enabled binary is GPL; distribution and codec/patent obligations require explicit review | [FFmpeg Legal](https://ffmpeg.org/legal.html), [x264](https://www.videolan.org/developers/x264.html)                                                                               |
 
+## Research Datasets And Weights
+
+These are used only by the offline course-project experiments in `vision/research/`. Nothing in
+that package is imported by the product worker, and no research artifact may be deployed.
+
+| Component                        | Terms Observed                                                                                                                        | Use In SwingSight                                                                             |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| GolfDB annotations and code      | Repository README: CC BY-NC 4.0 (non-commercial). Clips are crops of third-party YouTube videos whose rights remain with their owners | Research only; event-detector weights trained on it are non-commercial                        |
+| GolfDB `videos_160` clips        | Distributed by the GolfDB author through Google Drive alongside the CC BY-NC repository; no separate license                          | Research only; stored under gitignored `datasets/`                                            |
+| SwingNet `swingnet_1800.pth.tar` | Released with the CC BY-NC 4.0 GolfDB repository                                                                                      | Reference baseline only; never loaded by the product                                          |
+| CaddieSet (`CaddieSet.csv`)      | Repository LICENSE is MIT (2024 damilab); the paper states no separate data license, and the swing videos are not public              | Research models only; MIT permits reuse, but features are incompatible with product inference |
+| CaddieSet and GolfDB papers      | Cite Jung et al., CVPRW 2025 and McNally et al., CVPRW 2019                                                                           | Citation required in any academic write-up                                                    |
+
+Because GolfDB is non-commercial, any model trained on it (including
+`models/research/golfdb-pose-events`) must stay out of a commercial release. CaddieSet's MIT
+license would allow reuse, but its features cannot currently be reproduced at inference time (see
+[Research Experiments](research-experiments.md)).
+
 ## Pose Artifact
 
 The downloader selects the versioned official URL:
