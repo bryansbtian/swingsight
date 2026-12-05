@@ -201,13 +201,11 @@ artifacts. Approval is explicit and is not proof of product accuracy.
 
 ## Research Experiments
 
-For the EECS 442 course project, `vision/research/` runs offline experiments on the public
-GolfDB and CaddieSet datasets: golfer-held-out carry models, ablations, a MediaPipe feature
-compatibility study, and pose-based swing event detection compared with SwingNet. Datasets,
-outputs, and research models stay in gitignored `datasets/`, `output/`, and `models/`. Product
-carry stays disabled because compatibility was not demonstrated. See
-[Research Experiments](docs/research-experiments.md) for results and reproduction commands, and
-[AI Disclosure](docs/ai-disclosure/ai-assisted-changes.md) for AI-assisted changes.
+Offline course-project experiments on the public GolfDB and CaddieSet datasets are kept out of
+this repository, along with their datasets, outputs, and research models. Nothing in the product
+imports them. Product carry stays disabled because feature compatibility with MediaPipe
+extraction was not demonstrated; see [Status](docs/status.md) for the findings that affect the
+product.
 
 ## Operations
 

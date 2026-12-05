@@ -43,8 +43,8 @@ is implemented. Application data stays separate from training exports.
 
 ## Public-Dataset Research
 
-Offline course-project experiments on GolfDB and CaddieSet live in `vision/research/` and are
-described in [Research Experiments](research-experiments.md). They do not change the product:
+Offline course-project experiments on GolfDB and CaddieSet are kept outside this repository.
+They do not change the product:
 
 - CaddieSet carry models evaluated with golfers held out do not meaningfully beat a per-club
   mean baseline, CaddieSet carry units are undocumented, and its features cannot be shown to
@@ -53,6 +53,11 @@ described in [Research Experiments](research-experiments.md). They do not change
   SwingNet: 0.715). It is trained on non-commercial GolfDB data and is not used by the worker.
 - On GolfDB the product's wrist heuristic finds a swing in only 38% of clips (PCE 0.06), so its
   phase and tempo estimates should be treated as weak.
+- On 24 hand-labeled GolfDB clips the product ball tracker almost never initializes at 160 px
+  (1 of 20 resting balls) and, even on 3x upscaled frames, finds 1 of 43 in-flight balls while
+  reporting false moving tracks before impact. A research detector reaches 50% resting and 14%
+  in-flight recall. Ball-motion features are not measurable from this footage, and no dataset pairs
+  camera ball motion with carry, so pose plus ball carry prediction cannot be evaluated.
 
 ## Validation Scope
 

@@ -16,3 +16,12 @@ output/
 *.tsbuildinfo
 playwright-report/
 test-results/
+
+# Course presentation, offline experiments, and their disclosures stay local; only the
+# production app, worker, and their tests are published.
+presentation/
+vision/research/
+vision/tests/test_research.py
+vision/requirements-research.txt
+docs/research-experiments.md
+docs/ai-disclosure/

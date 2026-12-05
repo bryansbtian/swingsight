@@ -11,3 +11,6 @@ models
 output
 __pycache__
 .pytest_cache
+presentation
+vision/research
+docs/ai-disclosure

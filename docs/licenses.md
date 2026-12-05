@@ -23,8 +23,8 @@ hash-locked, so resolve and archive a platform-specific locked wheel set for pro
 
 ## Research Datasets And Weights
 
-These are used only by the offline course-project experiments in `vision/research/`. Nothing in
-that package is imported by the product worker, and no research artifact may be deployed.
+These are used only by offline course-project experiments kept outside this repository.
+Nothing from them is imported by the product worker, and no research artifact may be deployed.
 
 | Component                        | Terms Observed                                                                                                                        | Use In SwingSight                                                                             |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -36,8 +36,7 @@ that package is imported by the product worker, and no research artifact may be 
 
 Because GolfDB is non-commercial, any model trained on it (including
 `models/research/golfdb-pose-events`) must stay out of a commercial release. CaddieSet's MIT
-license would allow reuse, but its features cannot currently be reproduced at inference time (see
-[Research Experiments](research-experiments.md)).
+license would allow reuse, but its features cannot currently be reproduced at inference time.
 
 ## Pose Artifact
 
